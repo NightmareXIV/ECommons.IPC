@@ -19,6 +19,7 @@ public sealed class AutoRetainerIPC : IPCBase
     {
         public delegate bool? AreAnyEnabledVesselsNotDeployed(ulong contentId);
         public delegate bool? AreAnyEnabledVesselsReady(ulong contentId);
+        public delegate bool WithdrawItems((uint ItemId, int Amount)[] items, EntrustMode mode = EntrustMode.Absolute);
     }
 
     public override string InternalName { get; } = "AutoRetainer";
@@ -29,6 +30,7 @@ public sealed class AutoRetainerIPC : IPCBase
     [EzIPC("PluginState.EnableMultiMode")] public Action EnableMultiMode { get; private set; }
     [EzIPC("PluginState.IsBusy")] public Func<bool> IsBusy { get; private set; }
     [EzIPC("PluginState.GetInventoryFreeSlotCount")] public Func<int> GetInventoryFreeSlotCount { get; private set; }
+    [EzIPC("PluginState.WithdrawItems")] public WithdrawItems WithdrawItems { get; private set; }
     [EzIPC("PluginState.EnqueueHET")] public Action<bool, bool> EnqueueHET { get; private set; }
     [EzIPC("PluginState.IsItemProtected")] public Func<uint, bool> IsItemProtected { get; private set; }
     [EzIPC("PluginState.GetMultiModeStatus")] public Func<bool> GetMultiModeStatus { get; private set; }
