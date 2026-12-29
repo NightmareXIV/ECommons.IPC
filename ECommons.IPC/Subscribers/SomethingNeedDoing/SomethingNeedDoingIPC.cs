@@ -16,5 +16,5 @@ public sealed class SomethingNeedDoingIPC : IPCBase
 
     public override string InternalName { get; } = "SomethingNeedDoing";
 
-    [EzIPC] public Func<bool> IsAnyMacroRunning { get; private set; }
+    [EzIPC("IsAnyMacroRunning")] public Func<bool> IsAnyMacroRunning { get; private set; }
 }

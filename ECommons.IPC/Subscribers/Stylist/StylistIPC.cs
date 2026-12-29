@@ -21,6 +21,7 @@ public sealed class StylistIPC : IPCBase
         public delegate void UpdateCurrentGearsetExDelegate(bool? moveItemsFromInventory, bool? shouldEquip);
     }
 
-    [EzIPC] public Delegates.UpdateCurrentGearsetExDelegate UpdateCurrentGearsetEx { get; private set; }
-    [EzIPC] public Func<bool> IsBusy { get; private set; }
+    [EzIPC("UpdateCurrentGearsetEx")] public Delegates.UpdateCurrentGearsetExDelegate UpdateCurrentGearsetEx { get; private set; }
+    [EzIPC("IsBusy")] public Func<bool> IsBusy { get; private set; }
+    [EzIPC("IsBestGearEquipped")] public Func<bool> IsBestGearEquipped { get; private set; }
 }

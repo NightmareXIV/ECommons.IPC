@@ -61,13 +61,13 @@ public sealed class AutoDutyIPC : IPCBase
      * Trust_Group = 2,
      * Trust_Solo = 3
      */
-    [EzIPC] public Action<int> SetLevelingMode { get;     private set; }
+    [EzIPC("SetLevelingMode")] public Action<int> SetLevelingMode { get;     private set; }
 
     /**
      * @param string plugin identifier
      * @param bool enable or disable the plugin config. On false, returns to default
      */
-    [EzIPC] public Action<string, bool> PluginConfig { get; private set; }
+    [EzIPC("PluginConfig")] public Action<string, bool> PluginConfig { get; private set; }
 
-    [EzIPC] public RunForPluginDelegate RunForPlugin { get; private set; }
+    [EzIPC("RunForPlugin")] public RunForPluginDelegate RunForPlugin { get; private set; }
 }

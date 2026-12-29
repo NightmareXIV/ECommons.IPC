@@ -24,6 +24,14 @@ public sealed class AutoRetainerIPC : IPCBase
 
     public override string InternalName { get; } = "AutoRetainer";
 
+    [EzIPC("GC.StartVentureDelivery")] public Func<bool, string> StartVentureDelivery { get; private set; }
+    [EzIPC("GC.GetVentureDeliveryStatus")] public Func<string> GetVentureDeliveryStatus { get; private set; }
+    [EzIPC("GC.CancelVentureDelivery")] public Action CancelVentureDelivery { get; private set; }
+    [EzIPC("GC.IsFinalVenturePurchase")] public Func<ulong, bool> IsFinalVenturePurchase { get; private set; }
+    [EzIPC("GC.StartVenturePurchase")] public Func<string> StartVenturePurchase { get; private set; }
+    [EzIPC("PluginState.StartWatersideExplorations")] public Func<ulong, ulong[], string> StartWatersideExplorations { get; private set; }
+    [EzIPC("PluginState.GetWatersideExplorationStatus")] public Func<ulong, string> GetWatersideExplorationStatus { get; private set; }
+    [EzIPC("PluginState.CancelWatersideExplorations")] public Action<ulong> CancelWatersideExplorations { get; private set; }
     [EzIPC("AutoRetainer.GC.EnqueueInitiation", false)] public Action EnqueueInitiation { get; private set; }
     [EzIPC("PluginState.AbortAllTasks")] public Action AbortAllTasks { get; private set; }
     [EzIPC("PluginState.DisableAllFunctions")] public Action DisableAllFunctions { get; private set; }

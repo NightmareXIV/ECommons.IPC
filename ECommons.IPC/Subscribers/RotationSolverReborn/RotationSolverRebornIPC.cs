@@ -397,7 +397,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
 	/// <remarks>
 	/// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.TestDelegate"/> (string <c>param</c>).
 	/// </remarks>
-	[EzIPC] public TestDelegate Test { get; private set; }
+	[EzIPC("Test")] public TestDelegate Test { get; private set; }
 
     /// <summary>
     /// Adds a target <c>NameID</c> to RotationSolver's priority list.
@@ -405,7 +405,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.NameIdDelegate"/> (uint <c>nameId</c>).
     /// </remarks>
-    [EzIPC] public NameIdDelegate AddPriorityNameID { get; private set; }
+    [EzIPC("AddPriorityNameID")] public NameIdDelegate AddPriorityNameID { get; private set; }
 
     /// <summary>
     /// Removes a target <c>NameID</c> from RotationSolver's priority list.
@@ -413,7 +413,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.NameIdDelegate"/> (uint <c>nameId</c>).
     /// </remarks>
-    [EzIPC] public NameIdDelegate RemovePriorityNameID { get; private set; }
+    [EzIPC("RemovePriorityNameID")] public NameIdDelegate RemovePriorityNameID { get; private set; }
 
     /// <summary>
     /// Adds a target <c>NameID</c> to RotationSolver's blacklist.
@@ -421,7 +421,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.NameIdDelegate"/> (uint <c>nameId</c>).
     /// </remarks>
-    [EzIPC] public NameIdDelegate AddBlacklistNameID { get; private set; }
+    [EzIPC("AddBlacklistNameID")] public NameIdDelegate AddBlacklistNameID { get; private set; }
 
     /// <summary>
     /// Removes a target <c>NameID</c> from RotationSolver's blacklist.
@@ -429,7 +429,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.NameIdDelegate"/> (uint <c>nameId</c>).
     /// </remarks>
-    [EzIPC] public NameIdDelegate RemoveBlacklistNameID { get; private set; }
+    [EzIPC("RemoveBlacklistNameID")] public NameIdDelegate RemoveBlacklistNameID { get; private set; }
 
     /// <summary>
     /// Changes RotationSolver's operating state.
@@ -437,7 +437,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.ChangeOperatingModeDelegate"/> (<see cref="RotationSolverRebornIPC.StateCommandType"/> <c>stateCommand</c>).
     /// </remarks>
-    [EzIPC] public ChangeOperatingModeDelegate ChangeOperatingMode { get; private set; }
+    [EzIPC("ChangeOperatingMode")] public ChangeOperatingModeDelegate ChangeOperatingMode { get; private set; }
 
     /// <summary>
     /// Changes RotationSolver's operating state and temporarily overrides some settings without changing the user's config.
@@ -447,7 +447,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.ChangeOperatingModeWithOverridesDelegate"/> (<see cref="RotationSolverRebornIPC.StateCommandType"/> <c>stateCommand</c>, <see cref="RotationSolverRebornIPC.TargetHostileType"/> <c>targetHostileType</c>, <see cref="RotationSolverRebornIPC.SettingOverride"/> <c>targetFreely</c>, <see cref="RotationSolverRebornIPC.SettingOverride"/> <c>autoOffAfterCombat</c>, <see cref="RotationSolverRebornIPC.SettingOverride"/> <c>friendlyPartyNpcHealRaise</c>).
     /// <c>autoOffAfterCombat</c> has no effect in AutoDuty and Henched modes, which never turn off after combat.
     /// </remarks>
-    [EzIPC] public ChangeOperatingModeWithOverridesDelegate ChangeOperatingModeWithOverrides { get; private set; }
+    [EzIPC("ChangeOperatingModeWithOverrides")] public ChangeOperatingModeWithOverridesDelegate ChangeOperatingModeWithOverrides { get; private set; }
 
     /// <summary>
     /// Changes operating state and targeting rule, typically used by Autoduty integrations.
@@ -455,7 +455,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.AutodutyChangeOperatingModeDelegate"/> (<see cref="RotationSolverRebornIPC.StateCommandType"/> <c>stateCommand</c>, <see cref="RotationSolverRebornIPC.TargetingType"/> <c>targetingType</c>).
     /// </remarks>
-    [EzIPC] public AutodutyChangeOperatingModeDelegate AutodutyChangeOperatingMode { get; private set; }
+    [EzIPC("AutodutyChangeOperatingMode")] public AutodutyChangeOperatingModeDelegate AutodutyChangeOperatingMode { get; private set; }
 
     /// <summary>
     /// Same as <see cref="AutodutyChangeOperatingMode"/>, but also temporarily overrides some settings without changing the user's config.
@@ -465,7 +465,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.AutodutyChangeOperatingModeWithOverridesDelegate"/> (<see cref="RotationSolverRebornIPC.StateCommandType"/> <c>stateCommand</c>, <see cref="RotationSolverRebornIPC.TargetingType"/> <c>targetingType</c>, <see cref="RotationSolverRebornIPC.TargetHostileType"/> <c>targetHostileType</c>, <see cref="RotationSolverRebornIPC.SettingOverride"/> <c>targetFreely</c>, <see cref="RotationSolverRebornIPC.SettingOverride"/> <c>autoOffAfterCombat</c>, <see cref="RotationSolverRebornIPC.SettingOverride"/> <c>friendlyPartyNpcHealRaise</c>).
     /// <c>autoOffAfterCombat</c> has no effect in AutoDuty and Henched modes, which never turn off after combat.
     /// </remarks>
-    [EzIPC] public AutodutyChangeOperatingModeWithOverridesDelegate AutodutyChangeOperatingModeWithOverrides { get; private set; }
+    [EzIPC("AutodutyChangeOperatingModeWithOverrides")] public AutodutyChangeOperatingModeWithOverridesDelegate AutodutyChangeOperatingModeWithOverrides { get; private set; }
 
     /// <summary>
     /// Triggers a special state window (e.g., healing, movement, burst).
@@ -473,7 +473,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.TriggerSpecialStateDelegate"/> (<see cref="RotationSolverRebornIPC.SpecialCommandType"/> <c>specialCommand</c>).
     /// </remarks>
-    [EzIPC] public TriggerSpecialStateDelegate TriggerSpecialState { get; private set; }
+    [EzIPC("TriggerSpecialState")] public TriggerSpecialStateDelegate TriggerSpecialState { get; private set; }
 
     /// <summary>
     /// Triggers a special state window with a specific duration, overriding the configured default.
@@ -481,7 +481,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.TriggerSpecialStateWithDurationDelegate"/> (<see cref="RotationSolverRebornIPC.SpecialCommandType"/> <c>specialCommand</c>, float <c>duration</c> in seconds).
     /// </remarks>
-    [EzIPC] public TriggerSpecialStateWithDurationDelegate TriggerSpecialStateWithDuration { get; private set; }
+    [EzIPC("TriggerSpecialStateWithDuration")] public TriggerSpecialStateWithDurationDelegate TriggerSpecialStateWithDuration { get; private set; }
 
     /// <summary>
     /// Executes an auxiliary command or opens a RotationSolver UI panel.
@@ -489,7 +489,7 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.OtherCommandDelegate"/> (<see cref="RotationSolverRebornIPC.OtherCommandType"/> <c>otherType</c>, string <c>str</c>).
     /// </remarks>
-    [EzIPC] public OtherCommandDelegate OtherCommand { get; private set; }
+    [EzIPC("OtherCommand")] public OtherCommandDelegate OtherCommand { get; private set; }
 
     /// <summary>
     /// Requests execution of a specific action for a time window.
@@ -497,18 +497,18 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// <remarks>
     /// Delegate signature: <see cref="RotationSolverRebornIPC.Delegates.ActionCommandDelegate"/> (string <c>action</c>, float <c>time</c> in seconds).
     /// </remarks>
-    [EzIPC] public ActionCommandDelegate ActionCommand { get; private set; }
+    [EzIPC("ActionCommand")] public ActionCommandDelegate ActionCommand { get; private set; }
 
     /// <summary>
     /// Temporarily enables the TargetFreely behaviour without changing the user's config.
     /// Call <see cref="DisableTargetFreelyOverride"/> to revert.
     /// </summary>
-    [EzIPC] public Action EnableTargetFreelyOverride { get; private set; }
+    [EzIPC("EnableTargetFreelyOverride")] public Action EnableTargetFreelyOverride { get; private set; }
 
     /// <summary>
     /// Disables the IPC-driven TargetFreely override, restoring normal config-based behaviour.
     /// </summary>
-    [EzIPC] public Action DisableTargetFreelyOverride { get; private set; }
+    [EzIPC("DisableTargetFreelyOverride")] public Action DisableTargetFreelyOverride { get; private set; }
 
     /// <summary>
     /// Gets the enemy positional that RotationSolver currently intends to use for its next GCD action.
@@ -517,12 +517,12 @@ public sealed class RotationSolverRebornIPC : IPCBase
     /// Returns the underlying byte value of <see cref="RotationSolverRebornIPC.EnemyPositional"/>:
     /// 0 = None, 1 = Rear, 2 = Flank, 3 = Front.
     /// </remarks>
-    [EzIPC] public Func<byte> GetDesiredPositional { get; private set; }
+    [EzIPC("GetDesiredPositional")] public Func<byte> GetDesiredPositional { get; private set; }
 
     /// <summary>
     /// Returns whether RotationSolver's autorotation is currently active.
     /// </summary>
-    [EzIPC] public Func<bool> AutorotationActive { get; private set; }
+    [EzIPC("AutorotationActive")] public Func<bool> AutorotationActive { get; private set; }
 
 	public static class Delegates
 	{

@@ -19,6 +19,6 @@ namespace ECommons.IPC.Subscribers.Gearsetter
 
         public override string InternalName { get; } = "Gearsetter";
 
-        [EzIPC] public Func<byte, List<(uint ItemId, InventoryType? SourceInventory, byte? SourceInventorySlot, RaptureGearsetModule.GearsetItemIndex TargetSlot)>> GetRecommendationsForGearset { get; private set; }
+        [EzIPC("GetRecommendationsForGearset")] public Func<byte, List<(uint ItemId, InventoryType? SourceInventory, byte? SourceInventorySlot, RaptureGearsetModule.GearsetItemIndex TargetSlot)>> GetRecommendationsForGearset { get; private set; }
     }
 }

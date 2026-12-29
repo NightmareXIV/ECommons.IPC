@@ -43,11 +43,11 @@ public sealed class BossModRebornIPC : IPCBase
     }
 
     /// <summary>Whether a boss module exists for the given enemy data ID (OID).</summary>
-    [EzIPC] public Func<uint, bool> HasModuleByDataId { get; private set; }
+    [EzIPC("HasModuleByDataId")] public Func<uint, bool> HasModuleByDataId { get; private set; }
     /// <summary>Whether a boss module is currently active.</summary>
-    [EzIPC] public Func<bool> HasActiveModule { get; private set; }
+    [EzIPC("HasActiveModule")] public Func<bool> HasActiveModule { get; private set; }
     /// <summary>Name of the active module's primary actor, or null if no module is active.</summary>
-    [EzIPC] public Func<string?> ActiveModuleName { get; private set; }
+    [EzIPC("ActiveModuleName")] public Func<string?> ActiveModuleName { get; private set; }
     /// <summary>Human-readable description of the active module's upcoming states, for debugging.</summary>
     [EzIPC("Debug.TimelineWalk")] public Func<string> Debug_TimelineWalk { get; private set; }
 
@@ -122,7 +122,7 @@ public sealed class BossModRebornIPC : IPCBase
     /// Equivalent of <c>/bmr cfg &lt;config-type&gt; &lt;field&gt; [value]</c>: gets or sets a config field. Returns the value or any error messages.<br></br>
     /// When <c>save</c> is false the change isn't saved immediately, but it is saved along with any later config change.
     /// </summary>
-    [EzIPC] public ConfigurationDelegate Configuration { get; private set; }
+    [EzIPC("Configuration")] public ConfigurationDelegate Configuration { get; private set; }
     /// <summary>
     /// Same arguments as <see cref="Configuration"/>, but the change is temporary: it is never written to BossMod's config file,
     /// and <see cref="Configuration_ClearTransient"/> restores the user's own values. If the user changes the setting in the meantime, their new value is kept.

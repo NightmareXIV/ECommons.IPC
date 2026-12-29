@@ -10,39 +10,39 @@ public class WeathermanIPC : IPCBase
 {
     public override string InternalName { get; } = "Weatherman";
 
-    [EzIPC]
+    [EzIPC("IsPluginEnabled")]
     public Func<bool> IsPluginEnabled;
 
-    [EzIPC]
+    [EzIPC("IsTimeCustom")]
     public Func<bool> IsTimeCustom;
 
-    [EzIPC]
+    [EzIPC("IsWeatherCustom")]
     public Func<bool> IsWeatherCustom;
 
-    [EzIPC]
+    [EzIPC("SetTime")]
     public Func<uint, bool> SetTime;
 
-    [EzIPC]
+    [EzIPC("SetWeather")]
     public Func<byte, bool> SetWeather;
 
-    [EzIPC]
+    [EzIPC("DataGetZoneToWeatherIndexMap")]
     public Func<uint[][]> DataGetZoneToWeatherIndexMap;
 
-    [EzIPC]
+    [EzIPC("DataGetZones")]
     public Func<Dictionary<ushort, TerritoryType>> DataGetZones;
 
-    [EzIPC]
+    [EzIPC("DataGetWeatherList")]
     public Func<Dictionary<ushort, (List<byte> WeatherList, string EnvbFile)>> DataGetWeatherList;
 
-    [EzIPC]
+    [EzIPC("DataGetWeatherAllowedZones")]
     public Func<HashSet<ushort>> DataGetWeatherAllowedZones;
 
-    [EzIPC]
+    [EzIPC("DataGetTimeAllowedZones")]
     public Func<HashSet<ushort>> DataGetTimeAllowedZones;
 
-    [EzIPC]
+    [EzIPC("DataGetWeathers")]
     public Func<Dictionary<byte, string>> DataGetWeathers;
 
-    [EzIPC]
+    [EzIPC("DataGetZoneSettings")]
     public Func<Dictionary<ushort, ZoneSettings>> DataGetZoneSettings;
 }

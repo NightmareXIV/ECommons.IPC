@@ -1,7 +1,5 @@
 ﻿using ECommons.EzIpcManager;
 using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace ECommons.IPC.Subscribers.Battlevest;
 
@@ -16,6 +14,9 @@ public class BattlevestIPC : IPCBase
     }
 
     public override string InternalName { get; } = "Battlevest";
-    [EzIPC] public Func<bool> IsEnabled { get; private set; }
-    [EzIPC] public Action<string> BeginPlanFromString { get; private set; }
+
+    [EzIPC("IsEnabled")] public Func<bool> IsEnabled { get; private set; }
+    [EzIPC("BeginPlanFromString")] public Action<string> BeginPlanFromString { get; private set; }
+    [EzIPC("FinishBatch")] public Action FinishBatch { get; private set; }
+    [EzIPC("Stop")] public Action Stop { get; private set; }
 }

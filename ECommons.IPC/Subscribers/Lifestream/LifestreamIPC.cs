@@ -36,19 +36,19 @@ public sealed partial class LifestreamIPC : IPCBase
         EnqueueCustomAliasFromStringInternal(aliasString, force, inclusiveStart, inclusiveEnd);
     }
 
-    [EzIPC]
+    [EzIPC("GoToHousingAddress")]
     public Action<AddressBookEntryTuple> GoToHousingAddress { get; private set; }
 
-    [EzIPC]
+    [EzIPC("CanChangeInstance")]
     public Func<bool> CanChangeInstance { get; private set; }
 
-    [EzIPC]
+    [EzIPC("GetNumberOfInstances")]
     public Func<int> GetNumberOfInstances { get; private set; }
 
-    [EzIPC]
+    [EzIPC("ChangeInstance")]
     public Action<int> ChangeInstance { get; private set; }
 
-    [EzIPC]
+    [EzIPC("GetCurrentInstance")]
     public Func<int> GetCurrentInstance { get; private set; }
 
     [EzIPC("Teleport")]
@@ -65,6 +65,15 @@ public sealed partial class LifestreamIPC : IPCBase
 
     [EzIPC("IsBusy")]
     public Func<bool> IsBusy { get; private set; }
+
+    [EzIPC("GetCharacters")]
+    public Func<List<(int Account, ulong ContentId, string Name, uint HomeWorld)>> GetCharacters { get; private set; }
+
+    [EzIPC("ScanCharacters")]
+    public Func<int, bool, bool> ScanCharacters { get; private set; }
+
+    [EzIPC("CanAutoLogin")]
+    public Func<bool> CanAutoLogin { get; private set; }
 
     /// <summary>
     /// city aetheryte id
