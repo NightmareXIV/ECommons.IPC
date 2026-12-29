@@ -24,6 +24,7 @@ using ECommons.IPC.Subscribers.Battlevest;
 using ECommons.IPC.Subscribers.Splatoon;
 using ECommons.IPC.Subscribers.SomethingNeedDoing;
 using ECommons.IPC.Subscribers.Lifestream;
+using ECommons.IPC.Subscribers.MappingTheRealm;
 
 namespace ECommons.IPC;
 
@@ -55,4 +56,5 @@ public static class ECommonsIPC
     public static BattlevestIPC Battlevest => field ??= new();
     public static SplatoonIPC Splatoon => field ??= new();
     public static SomethingNeedDoingIPC SomethingNeedDoing => field ??= new();
+    public static MappingTheRealmIPC MappingTheRealm => field ??= new();
 }
